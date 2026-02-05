@@ -84,12 +84,57 @@
             transition: all 0.3s ease;
             letter-spacing: 1px;
             box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            animation: buttonPulse 2s infinite;
         }
 
         .cta-button:hover {
             background: #c39566;
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+            animation: none;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(212, 165, 116, 0.6), 0 0 20px rgba(212, 165, 116, 0.4);
+            }
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            padding: 30px 20px 0;
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .badge-icon {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .badge-text {
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .badge-subtext {
+            font-size: 11px;
+            color: #999;
+            text-align: center;
         }
 
         .image-section {
@@ -152,7 +197,50 @@
             font-size: 12px;
         }
 
+        .countdown-bar {
+            background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            letter-spacing: 0.5px;
+            animation: pulse 2s infinite;
+        }
+
+        .countdown-bar span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            font-weight: 800;
+            display: inline-block;
+            margin-left: 10px;
+            min-width: 80px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(230, 57, 70, 0.5);
+            }
+        }
+
         @media (max-width: 768px) {
+            .countdown-bar {
+                font-size: 16px;
+                padding: 12px 15px;
+            }
+
+            .countdown-bar span {
+                font-size: 14px;
+                padding: 2px 8px;
+                margin-left: 5px;
+            }
+
             .hero h1 {
                 font-size: 32px;
             }
@@ -174,6 +262,10 @@
     </style>
 </head>
 <body>
+    <div class="countdown-bar">
+        Flash Sale Ends In: <span id="timer">05:00</span>
+    </div>
+
     <header>
         <div class="logo">Mint & Lily</div>
     </header>
@@ -197,7 +289,25 @@
             </div>
         </div>
 
-        <button class="cta-button">Shop Now</button>
+        <button class="cta-button">🛒 Shop Now</button>
+
+        <div class="trust-badges">
+            <div class="badge">
+                <div class="badge-icon">🌍</div>
+                <div class="badge-text">Free Worldwide Shipping</div>
+                <div class="badge-subtext">On all orders</div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">💯</div>
+                <div class="badge-text">100% Money Back</div>
+                <div class="badge-subtext">Guarantee</div>
+            </div>
+            <div class="badge">
+                <div class="badge-icon">🔒</div>
+                <div class="badge-text">Secure SSL Checkout</div>
+                <div class="badge-subtext">Encrypted & safe</div>
+            </div>
+        </div>
     </section>
 
     <section class="image-section">
@@ -225,5 +335,35 @@
     <footer>
         <p>&copy; 2024 Mint & Lily. All rights reserved.</p>
     </footer>
+
+    <script>
+        // Countdown timer functionality
+        function initializeTimer() {
+            let timeRemaining = 5 * 60; // 5 minutes in seconds
+            const timerElement = document.getElementById('timer');
+
+            function updateTimer() {
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                timerElement.textContent = 
+                    String(minutes).padStart(2, '0') + ':' + 
+                    String(seconds).padStart(2, '0');
+                
+                if (timeRemaining > 0) {
+                    timeRemaining--;
+                    setTimeout(updateTimer, 1000);
+                } else {
+                    timerElement.textContent = '00:00';
+                    document.querySelector('.countdown-bar').style.background = 
+                        'linear-gradient(135deg, #a91d3a 0%, #7d1428 100%)';
+                }
+            }
+
+            updateTimer();
+        }
+
+        // Start timer when page loads
+        document.addEventListener('DOMContentLoaded', initializeTimer);
+    </script>
 </body>
 </html>
